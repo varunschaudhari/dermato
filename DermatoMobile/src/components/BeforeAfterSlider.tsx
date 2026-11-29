@@ -87,7 +87,9 @@ export default function BeforeAfterSlider({
 }
 
 const styles = StyleSheet.create({
-  container: { position: 'relative', overflow: 'hidden' },
+  // alignSelf: 'stretch' so the slider is full-width even inside a parent that
+  // centres its children (see BeforeAfterPhotoToggle for the failure mode).
+  container: { position: 'relative', overflow: 'hidden', alignSelf: 'stretch' },
   clip: { position: 'absolute', top: 0, left: 0, bottom: 0, overflow: 'hidden' },
   handle: { position: 'absolute', top: 0, bottom: 0, width: 2, marginLeft: -1, backgroundColor: '#fff', alignItems: 'center' },
   handleGrip: {

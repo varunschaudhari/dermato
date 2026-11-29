@@ -33,6 +33,12 @@ export default function BeforeAfterPhotoToggle({
 
   return (
     <TouchableOpacity
+      // Stretch to the card's width ourselves: the photo is width '100%' of
+      // this wrapper, and in a parent with alignItems: 'center' (ResultsScreen's
+      // card) the wrapper would otherwise shrink to its content -- i.e. to the
+      // photo, which is 100% of nothing -- and render 0px wide (blank card,
+      // label floating mid-card).
+      style={styles.root}
       onPress={toggle}
       activeOpacity={0.85}
       accessibilityRole="button"
@@ -49,6 +55,7 @@ export default function BeforeAfterPhotoToggle({
 }
 
 const styles = StyleSheet.create({
+  root: { alignSelf: 'stretch' },
   compareLabel: { position: 'absolute', bottom: 10, left: 10, backgroundColor: 'rgba(0,0,0,0.6)', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 },
   compareLabelText: { color: '#fff', fontSize: 11, fontWeight: '600' },
 });
