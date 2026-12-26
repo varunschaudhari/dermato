@@ -46,7 +46,7 @@ export default function UpdatePrompt() {
         <View style={styles.card} accessibilityViewIsModal>
           <Text style={styles.title}>Update required</Text>
           <Text style={styles.body}>
-            {`This version of Dermato (${APP_VERSION}) is no longer supported. Update to version ${update.minVersion} or later on Google Play to keep using the app.`}
+            {`This version of ClearSkin AI (${APP_VERSION}) is no longer supported. Update to version ${update.minVersion} or later on Google Play to keep using the app.`}
           </Text>
           <View style={styles.actions}>
             <TouchableOpacity style={styles.primary} onPress={openPlayStore} accessibilityRole="button" accessibilityLabel="Update on Google Play">

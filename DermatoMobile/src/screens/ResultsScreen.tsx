@@ -786,7 +786,7 @@ export default function ResultsScreen() {
         style={styles.shareButton}
         onPress={() => {
           const lines = Object.entries(severityToShow).map(([condition, level]) => `${condition}: ${level}`);
-          const message = `My Dermato skin analysis${skinScore != null ? ` — Skin Health Score ${skinScore}/100` : ''}\n${lines.join(', ')}`;
+          const message = `My ClearSkin AI skin analysis${skinScore != null ? ` — Skin Health Score ${skinScore}/100` : ''}\n${lines.join(', ')}`;
           Share.share({ message }).catch(() => {});
         }}
         accessibilityRole="button"

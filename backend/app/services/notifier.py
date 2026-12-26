@@ -24,4 +24,4 @@ def notify_user(db, user_id: int, type: str, message: str, link: str, related_id
 
     user = db.users.find_one({"_id": user_id})
     if user and user.get("push_token"):
-        send_push(user["push_token"], title="Dermato", body=message, link=link)
+        send_push(user["push_token"], title="ClearSkin AI", body=message, link=link)

@@ -37,7 +37,7 @@ export default function LoginScreen() {
         <Text style={styles.logoText}>D</Text>
       </View>
       <Text style={styles.title}>Welcome back</Text>
-      <Text style={styles.subtitle}>Sign in to your Dermato account</Text>
+      <Text style={styles.subtitle}>Sign in to your ClearSkin AI account</Text>
 
       {error ? <FormError message={error} /> : null}
 

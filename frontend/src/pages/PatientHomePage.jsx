@@ -108,7 +108,7 @@ function WelcomeCard({ onDismiss }) {
       >
         <X className="w-4 h-4" />
       </button>
-      <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100 mb-1">Welcome to Dermato</h2>
+      <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100 mb-1">Welcome to ClearSkin AI</h2>
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Here's what you can do:</p>
       <div className="grid sm:grid-cols-3 gap-4">
         {ORIENTATION_ITEMS.map(({ icon: Icon, label, description }) => (

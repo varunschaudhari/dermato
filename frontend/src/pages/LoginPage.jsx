@@ -35,7 +35,7 @@ export default function LoginPage() {
   }
 
   return (
-    <AuthLayout title="Welcome back" subtitle="Sign in to your Dermato account">
+    <AuthLayout title="Welcome back" subtitle="Sign in to your ClearSkin AI account">
 
         <Card>
           <form onSubmit={handleSubmit} className="space-y-4">

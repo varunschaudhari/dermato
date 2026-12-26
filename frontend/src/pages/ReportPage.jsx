@@ -106,7 +106,7 @@ export default function ReportPage() {
             <Stethoscope className="w-5 h-5 text-white" strokeWidth={2.2} />
           </div>
           <div>
-            <p className="text-lg font-semibold tracking-tight text-gray-900 dark:text-gray-100 print:!text-gray-900">Dermato Skin Analysis Report</p>
+            <p className="text-lg font-semibold tracking-tight text-gray-900 dark:text-gray-100 print:!text-gray-900">ClearSkin AI Skin Analysis Report</p>
             <p className="text-xs text-gray-400 dark:text-gray-500 print:!text-gray-400">
               Generated {new Date().toLocaleDateString()} · Session captured {new Date(session.captured_at).toLocaleDateString()}
             </p>
@@ -203,7 +203,7 @@ export default function ReportPage() {
 
         <div className="text-xs text-gray-400 dark:text-gray-500 print:!text-gray-400 border-t border-gray-100 dark:border-gray-800 print:!border-gray-100 pt-4 space-y-1">
           <p className="font-medium text-gray-500 dark:text-gray-400 print:!text-gray-500">
-            Analyzed with the Dermato Weighted Severity Index (WSI)
+            Analyzed with the ClearSkin AI Weighted Severity Index (WSI)
             {session.model_powered ? ' + AI detection models' : ' — classical computer vision'}
           </p>
           <p className="italic">

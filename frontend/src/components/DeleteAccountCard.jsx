@@ -50,7 +50,7 @@ export default function DeleteAccountCard() {
       <h2 className="text-sm font-semibold text-red-700 dark:text-red-400 mb-2">Delete account</h2>
       {!open ? (
         <>
-          <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">Permanently erase your Dermato account and everything in it.</p>
+          <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">Permanently erase your ClearSkin AI account and everything in it.</p>
           <Button type="button" variant="danger" size="sm" onClick={() => setOpen(true)}>
             Delete my account
           </Button>

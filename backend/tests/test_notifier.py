@@ -41,7 +41,7 @@ def test_notify_user_sends_push_when_token_present():
     user_id = _make_user(push_token="fcm-token-xyz")
     with patch("app.services.notifier.send_push") as mock_send:
         notify_user(db, user_id, "test_type", "hello", "/somewhere")
-    mock_send.assert_called_once_with("fcm-token-xyz", title="Dermato", body="hello", link="/somewhere")
+    mock_send.assert_called_once_with("fcm-token-xyz", title="ClearSkin AI", body="hello", link="/somewhere")
 
 
 def test_send_push_noop_when_firebase_unconfigured():

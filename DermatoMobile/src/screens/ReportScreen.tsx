@@ -271,7 +271,7 @@ export default function ReportScreen() {
 
       <View style={styles.footer}>
         <Text style={styles.footerText}>
-          Analyzed with the Dermato Weighted Severity Index (WSI){session.model_powered ? ' + AI detection models' : ' — classical computer vision'}
+          Analyzed with the ClearSkin AI Weighted Severity Index (WSI){session.model_powered ? ' + AI detection models' : ' — classical computer vision'}
         </Text>
         <Text style={styles.footerDisclaimer}>
           {recommendations.disclaimer || 'For informational use only. Please consult a dermatologist for medical advice.'}
@@ -284,7 +284,7 @@ export default function ReportScreen() {
           const dateStr = new Date(session.captured_at).toLocaleDateString();
           const lines = conditions.map((c) => `${CONDITION_LABELS[c]}: ${(session as any)[`${c}_severity`]}`);
           const message =
-            `My Dermato skin analysis report — ${dateStr}\n${lines.join(', ')}` +
+            `My ClearSkin AI skin analysis report — ${dateStr}\n${lines.join(', ')}` +
             (session.doctor_note ? `\n\nDoctor's note: ${session.doctor_note}` : '');
           Share.share({ message }).catch(() => {});
         }}

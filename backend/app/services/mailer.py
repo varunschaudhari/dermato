@@ -16,7 +16,7 @@ def _html_wrapper(body_html: str) -> str:
           <table role="presentation" width="100%" style="max-width:480px;background-color:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #e5e7eb;">
             <tr>
               <td style="background-color:#0d9488;padding:20px 24px;">
-                <span style="color:#ffffff;font-size:18px;font-weight:700;">Dermato</span>
+                <span style="color:#ffffff;font-size:18px;font-weight:700;">ClearSkin AI</span>
               </td>
             </tr>
             <tr>
@@ -26,7 +26,7 @@ def _html_wrapper(body_html: str) -> str:
             </tr>
             <tr>
               <td style="padding:16px 24px;border-top:1px solid #e5e7eb;color:#9ca3af;font-size:12px;">
-                This is an automated message from Dermato. If you didn't expect this email, you can safely ignore it.
+                This is an automated message from ClearSkin AI. If you didn't expect this email, you can safely ignore it.
               </td>
             </tr>
           </table>
@@ -63,20 +63,20 @@ def _send(subject: str, body: str, to_email: str, log_tag: str, html: str | None
 
 def send_password_reset_email(to_email: str, reset_link: str) -> None:
     body = (
-        "We received a request to reset your Dermato password.\n\n"
+        "We received a request to reset your ClearSkin AI password.\n\n"
         f"Reset it here (this link expires in {settings.PASSWORD_RESET_EXPIRE_MINUTES} minutes):\n"
         f"{reset_link}\n\n"
         "If you didn't request this, you can safely ignore this email."
     )
     html = _html_wrapper(
-        "<p>We received a request to reset your Dermato password.</p>"
+        "<p>We received a request to reset your ClearSkin AI password.</p>"
         f'<p style="text-align:center;margin:28px 0;">'
         f'<a href="{reset_link}" style="background-color:#0d9488;color:#ffffff;text-decoration:none;'
         f'font-weight:600;padding:12px 24px;border-radius:8px;display:inline-block;">Reset Password</a></p>'
         f"<p>This link expires in {settings.PASSWORD_RESET_EXPIRE_MINUTES} minutes.</p>"
         '<p style="color:#6b7280;font-size:13px;">If you didn\'t request this, you can safely ignore this email.</p>'
     )
-    _send("Reset your Dermato password", body, to_email, "password-reset", html)
+    _send("Reset your ClearSkin AI password", body, to_email, "password-reset", html)
 
 
 def send_recheck_reminder_email(to_email: str, patient_name: str, condition: str, link: str) -> None:

@@ -46,7 +46,7 @@ export default function DeleteAccountCard() {
       <Text style={styles.title}>Delete account</Text>
       {!open ? (
         <>
-          <Text style={styles.body}>Permanently erase your Dermato account and everything in it.</Text>
+          <Text style={styles.body}>Permanently erase your ClearSkin AI account and everything in it.</Text>
           <TouchableOpacity style={styles.openButton} onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel="Delete my account">
             <Text style={styles.openButtonText}>Delete my account</Text>
           </TouchableOpacity>

@@ -398,7 +398,7 @@ function ShareProgressButton({ patient, sessions }) {
     ctx.textAlign = 'center'
     ctx.fillStyle = '#ffffff'
     ctx.font = 'bold 48px sans-serif'
-    ctx.fillText('Dermato', 540, 150)
+    ctx.fillText('ClearSkin AI', 540, 150)
 
     ctx.font = '32px sans-serif'
     ctx.fillText(`${patient.name}'s Skin Journey`, 540, 220)

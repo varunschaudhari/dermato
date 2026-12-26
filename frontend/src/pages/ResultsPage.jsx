@@ -291,10 +291,10 @@ function ShareResultButton({ skinScore, severityToShow }) {
 
   const handleShare = async () => {
     const lines = Object.entries(severityToShow).map(([condition, level]) => `${condition}: ${level}`)
-    const text = `My Dermato skin analysis${skinScore != null ? ` — Skin Health Score ${skinScore}/100` : ''}\n${lines.join(', ')}`
+    const text = `My ClearSkin AI skin analysis${skinScore != null ? ` — Skin Health Score ${skinScore}/100` : ''}\n${lines.join(', ')}`
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'My Dermato Result', text })
+        await navigator.share({ title: 'My ClearSkin AI Result', text })
       } catch {
         // User cancelled the share sheet — not an error worth surfacing.
       }

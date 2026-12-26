@@ -11,7 +11,7 @@ export default function ClinicalFooter({ modelPowered = false, analyzedAt, discl
       <ShieldCheck className="w-5 h-5 mt-0.5 shrink-0 text-brand-600 dark:text-brand-400" />
       <div className="text-xs text-gray-500 dark:text-gray-400 space-y-1">
         <p className="font-semibold text-gray-600 dark:text-gray-300">
-          Analyzed with the Dermato Weighted Severity Index (WSI)
+          Analyzed with the ClearSkin AI Weighted Severity Index (WSI)
           {modelPowered ? ' + AI detection models' : ' — classical computer vision'}
           {analyzedAt && (
             <span className="font-normal text-gray-400 dark:text-gray-500">

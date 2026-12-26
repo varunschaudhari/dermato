@@ -82,7 +82,7 @@ export default function PatientChartPage() {
             <Stethoscope className="w-5 h-5 text-white" strokeWidth={2.2} />
           </div>
           <div>
-            <p className="font-bold text-gray-900 dark:text-gray-100 print:!text-gray-900">Dermato Patient Chart</p>
+            <p className="font-bold text-gray-900 dark:text-gray-100 print:!text-gray-900">ClearSkin AI Patient Chart</p>
             <p className="text-xs text-gray-400 dark:text-gray-500 print:!text-gray-400">
               Generated {new Date().toLocaleDateString()} · {sessions.length} recorded visit{sessions.length === 1 ? '' : 's'}
             </p>

@@ -39,7 +39,7 @@ def _bootstrap_admin() -> None:
 _bootstrap_admin()
 start_reminder_scheduler()
 
-app = FastAPI(title="Dermato API", version="1.0.0")
+app = FastAPI(title="ClearSkin AI API", version="1.0.0")
 
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)

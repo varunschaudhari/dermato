@@ -36,7 +36,7 @@ export default function ConsentGate() {
         </div>
         <div className="text-sm text-gray-600 dark:text-gray-400 space-y-3 mb-5">
           <p>
-            Dermato uses AI-assisted image analysis to estimate skin condition severity and suggest
+            ClearSkin AI uses AI-assisted image analysis to estimate skin condition severity and suggest
             general remedies. <strong className="text-gray-800 dark:text-gray-200">This is not a medical diagnosis.</strong>{' '}
             Always consult a licensed dermatologist for medical advice, diagnosis, or treatment.
           </p>

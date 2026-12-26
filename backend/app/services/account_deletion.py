@@ -2,7 +2,7 @@
 Self-service account deletion for patients (POST /api/auth/me/delete).
 
 Google Play requires apps that let people create an account to also let them
-delete it, together with its data. Dermato's policy is to erase everything,
+delete it, together with its data. ClearSkin AI's policy is to erase everything,
 immediately and permanently -- keep DermatoMobile's/the web Profile wording,
 frontend/public/delete-account.html and the privacy policy in step with this.
 

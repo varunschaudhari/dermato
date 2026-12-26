@@ -13,8 +13,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Dermato — Skin Analysis',
-        short_name: 'Dermato',
+        name: 'ClearSkin AI — Skin Analysis',
+        short_name: 'ClearSkin AI',
         description: 'AI-assisted dermatology skin analysis and progress tracking',
         theme_color: '#0d9488',
         background_color: '#f9fafb',
