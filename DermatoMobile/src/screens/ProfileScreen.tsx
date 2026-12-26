@@ -17,6 +17,7 @@ import {
 } from '../api/client';
 import { COLORS, SPACING } from '../constants';
 import FormError from '../components/FormError';
+import DeleteAccountCard from '../components/DeleteAccountCard';
 import { useToast } from '../context/ToastContext';
 
 type RootStackParamList = { MainTabs: undefined };
@@ -330,6 +331,8 @@ export default function ProfileScreen() {
           <Text style={styles.legalLink}>Terms of Service</Text>
         </TouchableOpacity>
       </View>
+
+      {me.role === 'patient' && <DeleteAccountCard />}
 
       <TouchableOpacity style={styles.logoutButton} onPress={logout} accessibilityRole="button" accessibilityLabel="Log out">
         <Text style={styles.logoutButtonText}>Log out</Text>

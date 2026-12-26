@@ -54,6 +54,8 @@ export const uploadAvatar = (file) => {
 }
 export const updateWorkingHours = (workingHours) => api.patch('/auth/me/working-hours', { working_hours: workingHours })
 export const changePassword = (data) => api.post('/auth/me/password', data)
+// Patients only: permanently erases the account and all its data (backend/app/services/account_deletion.py).
+export const deleteMyAccount = (password) => api.post('/auth/me/delete', { password })
 export const giveConsent = () => api.post('/auth/me/consent')
 export const listUsers = () => api.get('/auth/users')
 export const createUser = (data) => api.post('/auth/users', data)

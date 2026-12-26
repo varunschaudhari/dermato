@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!--
+  Account-deletion page required by Google Play (Data safety → "Delete account
+  URL"). What's erased must stay in step with
+  backend/app/services/account_deletion.py, the in-app Delete account cards
+  (DermatoMobile/src/components/DeleteAccountCard.tsx,
+  frontend/src/components/DeleteAccountCard.jsx) and privacy.html.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete your account — Dermato</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px 96px;
+      color: #1f2937;
+      background: #ffffff;
+      line-height: 1.65;
+    }
+    h1 { color: #0d9488; font-size: 28px; margin-bottom: 4px; }
+    .lead { color: #4b5563; font-size: 16px; margin-bottom: 32px; }
+    h2 { font-size: 18px; margin-top: 36px; color: #111827; }
+    p, li { font-size: 15px; }
+    ol, ul { padding-left: 22px; }
+    li { margin-bottom: 4px; }
+    a { color: #0d9488; }
+    .note { background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 14px 18px; margin-top: 24px; }
+    .contact { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 16px 20px; margin-top: 36px; }
+  </style>
+</head>
+<body>
+  <h1>Delete your Dermato account</h1>
+  <p class="lead">You can permanently delete your Dermato account and all of its data at any time, from the app or the website.</p>
+
+  <h2>In the Dermato app</h2>
+  <ol>
+    <li>Open Dermato and go to <strong>Profile</strong>.</li>
+    <li>Scroll down and tap <strong>Delete my account</strong>.</li>
+    <li>Enter your password and tap <strong>Permanently delete my account</strong>.</li>
+  </ol>
+
+  <h2>On the website</h2>
+  <ol>
+    <li>Sign in at <a href="https://dermato.cloud/login">dermato.cloud</a>.</li>
+    <li>Open <strong>Profile</strong> and scroll to <strong>Delete account</strong>.</li>
+    <li>Enter your password and confirm.</li>
+  </ol>
+
+  <h2>What is deleted</h2>
+  <p>Deletion is immediate and permanent. We erase:</p>
+  <ul>
+    <li>Your login, profile and contact details</li>
+    <li>All your skin scans and their photos</li>
+    <li>Your skin history, treatment plans and routine check-ins</li>
+    <li>Your messages with your dermatologist, your appointments and your notifications</li>
+  </ul>
+  <p>We don't keep any of this data after deletion. Copies in our server backups are removed automatically within 14 days.</p>
+
+  <div class="note">
+    Deleted accounts can't be recovered. If you sign up again later, you start with a new, empty account.
+  </div>
+
+  <div class="contact">
+    <strong>Can't sign in?</strong><br />
+    Email us from the address on your account and we'll verify it's you and delete the account for you:
+    [CONTACT EMAIL — fill in before publishing]
+  </div>
+</body>
+</html>

@@ -16,6 +16,7 @@ from app.core.security import (
 )
 from app.db.database import get_db, next_id, to_ns
 from app.schemas import (
+    AccountDeleteRequest,
     PasswordChange,
     PasswordResetConfirm,
     PasswordResetRequest,
@@ -28,6 +29,7 @@ from app.schemas import (
     WorkingHoursUpdate,
 )
 from app.services.mailer import send_password_reset_email
+from app.services.account_deletion import delete_patient_account
 from app.services.uploads import save_upload, validate_image
 
 router = APIRouter()
@@ -192,6 +194,27 @@ def give_consent(db=Depends(get_db), current_user=Depends(get_current_user)):
     account — the frontend gates self-service analysis behind this."""
     db.users.update_one({"_id": current_user.id}, {"$set": {"consent_given_at": datetime.utcnow()}})
     return to_ns(db.users.find_one({"_id": current_user.id}))
+
+
+@router.post("/me/delete", status_code=status.HTTP_204_NO_CONTENT)
+@limiter.limit(settings.LOGIN_RATE_LIMIT)
+def delete_my_account(
+    request: Request, payload: AccountDeleteRequest, db=Depends(get_db), current_user=Depends(get_current_user)
+):
+    """Permanently erases the signed-in patient's account and all their data
+    (see services/account_deletion.py). Required by Google Play for apps with
+    in-app sign-up. POST rather than DELETE so the password confirmation
+    travels in an ordinary JSON body. Rate-limited like login, since it checks
+    a password."""
+    if current_user.role != "patient":
+        raise HTTPException(
+            status_code=403, detail="Staff accounts can't be deleted here. Ask an administrator to remove the account."
+        )
+    user_doc = db.users.find_one({"_id": current_user.id})
+    # 403, not 401: a wrong password here mustn't look like an expired login.
+    if not user_doc or not verify_password(payload.password, user_doc["hashed_password"]):
+        raise HTTPException(status_code=403, detail="Incorrect password")
+    delete_patient_account(db, to_ns(user_doc))
 
 
 @router.post("/me/push-token")

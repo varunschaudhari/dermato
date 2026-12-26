@@ -167,6 +167,10 @@ export const getAppVersionInfo = () => api.get<AppVersionInfo>('/app/version', {
 
 export const clearPushToken = () => api.delete('/auth/me/push-token');
 
+// Patients only. Permanently erases the account and all its data -- see
+// backend/app/services/account_deletion.py. Google Play requires this.
+export const deleteMyAccount = (password: string) => api.post('/auth/me/delete', { password });
+
 export interface RegisterPatientPayload {
   phone: string;
   email: string;

@@ -124,7 +124,13 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.dermatomobile"
+        // The ID Google Play and devices know the app by -- permanent once
+        // published on Play. Deliberately differs from `namespace` above
+        // (the Kotlin/R package, which can stay as is). Builds up to 1.3.x
+        // were distributed on GitHub as com.dermatomobile, so Play installs
+        // are a separate app: testers uninstall the GitHub build once.
+        // Keep src/services/appUpdate.ts PLAY_PACKAGE_ID in step.
+        applicationId "cloud.dermato.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode appVersionCode

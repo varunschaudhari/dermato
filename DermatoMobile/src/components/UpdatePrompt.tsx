@@ -1,42 +1,26 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Linking, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getAppVersionInfo } from '../api/client';
-import { APP_VERSION, SNOOZE_MS, UpdateDecision, decideUpdate, isSnoozed } from '../services/appUpdate';
+import { APP_VERSION, PLAY_STORE_APP_URL, PLAY_STORE_WEB_URL, UpdateDecision, decideUpdate } from '../services/appUpdate';
 import { COLORS } from '../constants';
 
-const SNOOZE_KEY = 'updatePromptSnooze';
 // Re-check when the app comes back to the foreground, at most this often.
-const RECHECK_MS = 60 * 60 * 1000;
+const RECHECK_MS = 15 * 60 * 1000;
 
-async function readSnooze(): Promise<{ version: string; until: number } | null> {
-  try {
-    const raw = await AsyncStorage.getItem(SNOOZE_KEY);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
-
+// Shown only when this build is below the backend's minimum supported
+// version (see services/appUpdate.ts). Ordinary updates come from Google
+// Play itself, so there is no optional "update available" prompt.
 export default function UpdatePrompt() {
   const [update, setUpdate] = useState<UpdateDecision>({ kind: 'none' });
-  const [visible, setVisible] = useState(false);
   const lastCheckRef = useRef(0);
 
   const check = useCallback(async () => {
     lastCheckRef.current = Date.now();
     try {
       const { data } = await getAppVersionInfo();
-      const decision = decideUpdate(data);
-      if (decision.kind === 'none') {
-        setVisible(false);
-        return;
-      }
-      if (decision.kind === 'optional' && isSnoozed(await readSnooze(), decision.latestVersion)) return;
-      setUpdate(decision);
-      setVisible(true);
+      setUpdate(decideUpdate(data));
     } catch {
-      // Offline or server unreachable: just don't prompt; the next launch retries.
+      // Offline or server unreachable: don't block anyone; the next launch retries.
     }
   }, []);
 
@@ -48,51 +32,25 @@ export default function UpdatePrompt() {
     return () => sub.remove();
   }, [check]);
 
-  if (update.kind === 'none') return null;
-  const required = update.kind === 'required';
+  if (update.kind !== 'required') return null;
 
-  const later = async () => {
-    if (required) return;
-    setVisible(false);
-    try {
-      await AsyncStorage.setItem(SNOOZE_KEY, JSON.stringify({ version: update.latestVersion, until: Date.now() + SNOOZE_MS }));
-    } catch {
-      // Not persisted: worst case the prompt shows again next launch.
-    }
-  };
-
-  const download = () => {
-    Linking.openURL(update.downloadUrl).catch(() => {});
-    // A required update stays on screen so the old version can't be used.
-    if (!required) setVisible(false);
+  const openPlayStore = () => {
+    // The Play Store app if installed, else the listing in the browser.
+    Linking.openURL(PLAY_STORE_APP_URL).catch(() => Linking.openURL(PLAY_STORE_WEB_URL).catch(() => {}));
   };
 
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={later} statusBarTranslucent>
+    // onRequestClose is a no-op: the back button can't dismiss a required update.
+    <Modal visible transparent animationType="fade" onRequestClose={() => {}} statusBarTranslucent>
       <View style={styles.backdrop}>
         <View style={styles.card} accessibilityViewIsModal>
-          <Text style={styles.title}>{required ? 'Update required' : 'Update available'}</Text>
+          <Text style={styles.title}>Update required</Text>
           <Text style={styles.body}>
-            {required
-              ? `This version of Dermato (${APP_VERSION}) is no longer supported. Install version ${update.latestVersion} to keep using the app.`
-              : `Dermato ${update.latestVersion} is ready. You have ${APP_VERSION}.`}
+            {`This version of Dermato (${APP_VERSION}) is no longer supported. Update to version ${update.minVersion} or later on Google Play to keep using the app.`}
           </Text>
-          <Text style={styles.hint}>
-            Your browser will download the update. Open the downloaded file to install it. Your data and login are kept.
-          </Text>
-          {update.releaseUrl ? (
-            <TouchableOpacity onPress={() => Linking.openURL(update.releaseUrl!).catch(() => {})} accessibilityRole="link">
-              <Text style={styles.link}>What's new</Text>
-            </TouchableOpacity>
-          ) : null}
           <View style={styles.actions}>
-            {!required && (
-              <TouchableOpacity style={styles.secondary} onPress={later} accessibilityRole="button" accessibilityLabel="Remind me later">
-                <Text style={styles.secondaryText}>Later</Text>
-              </TouchableOpacity>
-            )}
-            <TouchableOpacity style={styles.primary} onPress={download} accessibilityRole="button" accessibilityLabel="Download update">
-              <Text style={styles.primaryText}>Download update</Text>
+            <TouchableOpacity style={styles.primary} onPress={openPlayStore} accessibilityRole="button" accessibilityLabel="Update on Google Play">
+              <Text style={styles.primaryText}>Update on Google Play</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -106,11 +64,7 @@ const styles = StyleSheet.create({
   card: { width: '100%', maxWidth: 380, backgroundColor: '#fff', borderRadius: 16, padding: 20 },
   title: { fontSize: 18, fontWeight: '700', color: COLORS.heading, marginBottom: 8 },
   body: { fontSize: 14, color: '#374151', lineHeight: 20 },
-  hint: { fontSize: 12, color: COLORS.secondaryText, lineHeight: 17, marginTop: 10 },
-  link: { fontSize: 13, color: COLORS.teal, fontWeight: '600', marginTop: 10 },
-  actions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 10, marginTop: 18 },
-  secondary: { borderRadius: 10, paddingVertical: 11, paddingHorizontal: 16 },
-  secondaryText: { color: COLORS.secondaryText, fontWeight: '600', fontSize: 14 },
+  actions: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 18 },
   primary: { backgroundColor: COLORS.teal, borderRadius: 10, paddingVertical: 11, paddingHorizontal: 18 },
   primaryText: { color: '#fff', fontWeight: '700', fontSize: 14 },
 });

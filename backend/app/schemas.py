@@ -146,6 +146,11 @@ class PushTokenUpdate(BaseModel):
     token: str
 
 
+class AccountDeleteRequest(BaseModel):
+    # Re-entered to confirm: a stolen/unattended session alone can't erase an account.
+    password: str
+
+
 class UserCreate(BaseModel):
     phone: str
     password: str

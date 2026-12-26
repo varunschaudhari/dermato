@@ -10,6 +10,7 @@ import Button from '../components/ui/Button'
 import Badge from '../components/ui/Badge'
 import FormField from '../components/ui/FormField'
 import Alert from '../components/ui/Alert'
+import DeleteAccountCard from '../components/DeleteAccountCard'
 
 const WORKING_DAYS = [
   { key: 'mon', label: 'Monday' },
@@ -310,6 +311,8 @@ export default function ProfilePage() {
           <a href="/terms.html" target="_blank" rel="noopener noreferrer" className="text-brand-600 dark:text-brand-400 hover:underline">Terms of Service</a>
         </div>
       </Card>
+
+      {user.role === 'patient' && <DeleteAccountCard />}
     </div>
   )
 }

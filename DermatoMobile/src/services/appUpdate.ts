@@ -1,13 +1,20 @@
-// In-app update check. Sideloaded APKs get no Play Store updates, so on launch
-// (and when the app returns to the foreground) the app asks the backend for
-// the newest GitHub release and offers it. Android always asks the user to
-// confirm installing an APK, so this can prompt and download, never update
-// silently.
+// Forced-update check for the Google Play build. Play installs ordinary
+// updates by itself, and Play policy forbids an app from downloading or
+// installing updates any other way -- so the app never offers optional
+// updates or APK downloads. Its one job: when the backend's
+// ANDROID_MIN_SUPPORTED_VERSION is above this build (e.g. after an API change
+// old builds can't handle), block the app and send the user to the Play
+// listing to update.
 import { version as packageVersion } from '../../package.json';
 import type { AppVersionInfo } from '../api/client';
 
 // Same field android/app/build.gradle derives versionName/versionCode from.
 export const APP_VERSION: string = packageVersion;
+
+// Must match applicationId in android/app/build.gradle.
+export const PLAY_PACKAGE_ID = 'cloud.dermato.app';
+export const PLAY_STORE_APP_URL = `market://details?id=${PLAY_PACKAGE_ID}`;
+export const PLAY_STORE_WEB_URL = `https://play.google.com/store/apps/details?id=${PLAY_PACKAGE_ID}`;
 
 type Version = [number, number, number];
 
@@ -17,7 +24,7 @@ export function parseVersion(text: string | null | undefined): Version | null {
 }
 
 // <0 if a is older than b, 0 if equal, >0 if newer. Unparseable versions
-// compare as equal, so a bad value never triggers a prompt.
+// compare as equal, so a bad value never blocks anyone.
 export function compareVersions(a: string | null | undefined, b: string | null | undefined): number {
   const va = parseVersion(a);
   const vb = parseVersion(b);
@@ -28,30 +35,10 @@ export function compareVersions(a: string | null | undefined, b: string | null |
   return 0;
 }
 
-export type UpdateDecision =
-  | { kind: 'none' }
-  | { kind: 'optional' | 'required'; latestVersion: string; downloadUrl: string; releaseUrl: string | null };
+export type UpdateDecision = { kind: 'none' } | { kind: 'required'; minVersion: string };
 
 export function decideUpdate(info: AppVersionInfo | null, current: string = APP_VERSION): UpdateDecision {
-  if (!info?.latest_version || !info.download_url) return { kind: 'none' };
-  if (compareVersions(current, info.latest_version) >= 0) return { kind: 'none' };
-  const required = !!info.min_supported_version && compareVersions(current, info.min_supported_version) < 0;
-  return {
-    kind: required ? 'required' : 'optional',
-    latestVersion: info.latest_version,
-    downloadUrl: info.download_url,
-    releaseUrl: info.release_url,
-  };
-}
-
-// "Later" hides the prompt for that version for this long; a newer release
-// shows up again right away.
-export const SNOOZE_MS = 24 * 60 * 60 * 1000;
-
-export function isSnoozed(
-  snooze: { version: string; until: number } | null,
-  latestVersion: string,
-  now: number = Date.now()
-): boolean {
-  return !!snooze && snooze.version === latestVersion && now < snooze.until;
+  const min = info?.min_supported_version;
+  if (min && compareVersions(current, min) < 0) return { kind: 'required', minVersion: min };
+  return { kind: 'none' };
 }
